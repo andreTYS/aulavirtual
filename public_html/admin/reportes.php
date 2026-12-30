@@ -60,7 +60,7 @@ require __DIR__ . '/../includes/header.php';
             <?php [$anio, $mes] = explode('-', $r['mes']); ?>
             <div class="av-barchart__row">
                 <span class="av-barchart__label"><?= e($meses[(int) $mes] . ' ' . $anio) ?></span>
-                <div class="av-barchart__track"><div class="av-barchart__fill" style="width:<?= round((float) $r['total'] / $maxMes * 100) ?>%;background:linear-gradient(90deg,#34d399,#16a34a)"></div></div>
+                <div class="av-barchart__track"><div class="av-barchart__fill" style="width:<?= round((float) $r['total'] / $maxMes * 100) ?>%;background:var(--success)"></div></div>
                 <span class="av-barchart__value"><?= formatSoles((string) $r['total']) ?></span>
             </div>
         <?php endforeach; ?>

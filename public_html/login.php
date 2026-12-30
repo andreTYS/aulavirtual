@@ -37,9 +37,9 @@ require __DIR__ . '/includes/header.php';
         <h2>Aula Virtual <span>IESTP Benjamín Franklin</span></h2>
         <p>Plataforma de gestión académica para matrícula, contenidos, tareas y calificaciones del instituto.</p>
         <div class="av-login__badges">
-            <span class="av-login__badge">Docentes</span>
-            <span class="av-login__badge">Estudiantes</span>
-            <span class="av-login__badge">Moquegua, Perú</span>
+            <span class="av-login__badge av-login__badge--ag">Docentes</span>
+            <span class="av-login__badge av-login__badge--t">Estudiantes</span>
+            <span class="av-login__badge av-login__badge--ab">Moquegua, Perú</span>
         </div>
     </div>
     <div class="av-login__form">
