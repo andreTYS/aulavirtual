@@ -11,6 +11,24 @@ $totalEstudiantes = (int) $pdo->query("SELECT COUNT(*) FROM usuarios WHERE rol =
 $totalCursos = (int) $pdo->query("SELECT COUNT(*) FROM cursos")->fetchColumn();
 $totalMatriculas = (int) $pdo->query("SELECT COUNT(*) FROM matriculas WHERE estado = 'activo'")->fetchColumn();
 $totalPagosPendientes = (int) $pdo->query("SELECT COUNT(*) FROM pagos WHERE estado = 'pendiente'")->fetchColumn();
+$pagosPendientesAntiguos = (int) $pdo->query(
+    "SELECT COUNT(*) FROM pagos WHERE estado = 'pendiente' AND created_at < DATE_SUB(NOW(), INTERVAL 7 DAY)"
+)->fetchColumn();
+
+$promedioInstitucional = $pdo->query(
+    "SELECT AVG(nota) FROM (
+        SELECT calificacion AS nota FROM entregas WHERE calificacion IS NOT NULL
+        UNION ALL
+        SELECT puntaje AS nota FROM examen_intentos WHERE puntaje IS NOT NULL
+    ) AS notas"
+)->fetchColumn();
+
+$asistenciaRaw = $pdo->query("SELECT estado, COUNT(*) AS total FROM asistencias GROUP BY estado")->fetchAll();
+$asistenciaPorEstado = array_column($asistenciaRaw, 'total', 'estado');
+$totalAsistencia = array_sum($asistenciaPorEstado);
+$asistenciaGlobal = $totalAsistencia > 0
+    ? round((((int) ($asistenciaPorEstado['presente'] ?? 0)) + ((int) ($asistenciaPorEstado['tarde'] ?? 0))) / $totalAsistencia * 100)
+    : null;
 
 $avisos = $pdo->query(
     "SELECT a.*, c.nombre AS curso_nombre FROM avisos a
@@ -35,7 +53,15 @@ require __DIR__ . '/../includes/header.php';
     <div class="av-stat"><div class="av-stat__icon" style="background:var(--info-lt);color:var(--info)"><?= avIcon('book') ?></div><div class="av-stat__num"><?= $totalCursos ?></div><div class="av-stat__lbl">Cursos</div><div class="av-stat__bar" style="background:var(--info)"></div></div>
     <div class="av-stat"><div class="av-stat__icon" style="background:var(--success-lt);color:var(--success)"><?= avIcon('check') ?></div><div class="av-stat__num"><?= $totalMatriculas ?></div><div class="av-stat__lbl">Matrículas activas</div><div class="av-stat__bar" style="background:var(--success)"></div></div>
     <div class="av-stat"><div class="av-stat__icon" style="background:var(--ag100);color:var(--ag700)"><?= avIcon('download') ?></div><div class="av-stat__num"><?= $totalPagosPendientes ?></div><div class="av-stat__lbl">Pagos pendientes</div><div class="av-stat__bar" style="background:var(--ag500)"></div></div>
+    <div class="av-stat"><div class="av-stat__icon" style="background:var(--t100);color:var(--t700)"><?= avIcon('star') ?></div><div class="av-stat__num"><?= $promedioInstitucional !== null ? number_format((float) $promedioInstitucional, 1) : '-' ?></div><div class="av-stat__lbl">Promedio institucional</div><div class="av-stat__bar" style="background:var(--t500)"></div></div>
+    <div class="av-stat"><div class="av-stat__icon" style="background:var(--info-lt);color:var(--info)"><?= avIcon('check') ?></div><div class="av-stat__num"><?= $asistenciaGlobal !== null ? $asistenciaGlobal . '%' : '-' ?></div><div class="av-stat__lbl">Asistencia global</div><div class="av-stat__bar" style="background:var(--info)"></div></div>
 </div>
+
+<?php if ($pagosPendientesAntiguos > 0): ?>
+    <div class="av-alert av-alert--danger" style="margin-bottom:22px">
+        <span>Hay <?= $pagosPendientesAntiguos ?> pago(s) pendiente(s) de validar hace más de 7 días. <a href="/admin/pagos.php" style="color:inherit;font-weight:700;text-decoration:underline">Revisar ahora</a>.</span>
+    </div>
+<?php endif; ?>
 
 <div class="av-actions-grid" style="margin-bottom:22px">
     <a class="av-action-card" href="/admin/usuarios.php">

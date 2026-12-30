@@ -63,6 +63,7 @@ require __DIR__ . '/includes/header.php';
                 </div>
                 <button type="submit" class="av-btn av-btn--primary av-btn--block">Ingresar</button>
             </form>
+            <p class="av-login__sub" style="margin-top:14px"><a href="/solicitar_password.php">¿Olvidaste tu contraseña?</a></p>
         </div>
     </div>
 </div>

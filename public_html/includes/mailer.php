@@ -181,6 +181,25 @@ function notificarAviso(PDO $pdo, string $titulo, string $contenido, ?int $curso
     }
 }
 
+/**
+ * Envia el enlace de restablecimiento de contrasena. Devuelve el
+ * resultado del envio (true/false) tal cual smtpSend(), para que el
+ * llamador decida si avisar al usuario de un error de configuracion
+ * SMTP sin revelar si el correo existe en el sistema.
+ */
+function notificarRecuperacionPassword(string $to, string $toName, string $resetUrl): bool
+{
+    return smtpSend(
+        $to, $toName,
+        'Recupera tu contraseña - ' . APP_NAME,
+        '<p>Hola ' . e($toName) . ',</p>'
+        . '<p>Recibimos una solicitud para restablecer tu contraseña en el Aula Virtual.</p>'
+        . '<p><a href="' . e($resetUrl) . '" style="display:inline-block;background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Restablecer mi contraseña</a></p>'
+        . '<p>O copia y pega este enlace en tu navegador:<br><a href="' . e($resetUrl) . '">' . e($resetUrl) . '</a></p>'
+        . '<p>Este enlace vence en 1 hora. Si no solicitaste este cambio, puedes ignorar este correo: tu contraseña actual sigue siendo válida.</p>'
+    );
+}
+
 function smtpReadResponse($socket, int ...$expectedCodes): string
 {
     $response = '';

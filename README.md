@@ -156,18 +156,29 @@ para la BD).
 docker exec -i aulavirtual-db mariadb -uaulavirtual -pqjWiBhv8vNi28334sNdG94Ei aulavirtual < db.sql
 ```
 
-### Backups sugeridos
+### Backups automáticos
 
-- Base de datos: `docker exec aulavirtual-db mariadb-dump -uroot -p... aulavirtual > backup.sql`
-- Archivos subidos: respaldar `/opt/sites/aulavirtual.iestpbf.edu.pe/public_html/uploads`
-  periódicamente (no está en la base de datos).
+`scripts/backup.sh` respalda la base de datos (dump comprimido) y la
+carpeta `uploads/` (archivos subidos, que no viven en la BD), y rota
+los backups dejando solo los últimos 14 días. No necesita ninguna
+contraseña escrita en el script: lee `MYSQL_ROOT_PASSWORD` directamente
+del entorno del contenedor `aulavirtual-db`.
 
-## Límites conocidos del MVP (fuera de alcance por ahora)
+Para activarlo en el VPS:
 
-- No hay recuperación de contraseña por correo (el admin la resetea
-  manualmente desde el panel de usuarios).
-- No hay notificaciones por correo de nuevas tareas/calificaciones.
-- No hay foros de discusión ni mensajería interna.
+```bash
+chmod +x /ruta/a/aulavirtual/scripts/backup.sh
+crontab -e
+# Agregar (corre todos los días a las 3:00 am):
+0 3 * * * /ruta/a/aulavirtual/scripts/backup.sh >> /var/log/aulavirtual-backup.log 2>&1
+```
+
+Ajusta `UPLOADS_DIR` y `DESTINO` dentro del script si tu stack vive en
+otra ruta. Revisa de vez en cuando que `DESTINO` (por defecto
+`/opt/backups/aulavirtual`) tenga backups recientes y espacio en disco.
+
+## Límites conocidos (fuera de alcance por ahora)
+
 - El tamaño máximo de subida es 50 MB (`config/config.php`, constante
   `MAX_UPLOAD_BYTES`) — ajustable también en `upload_max_filesize` /
   `post_max_size` de PHP si tu imagen los limita más.

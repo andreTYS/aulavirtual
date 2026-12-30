@@ -423,6 +423,26 @@ CREATE TABLE IF NOT EXISTS examen_respuestas (
     CONSTRAINT fk_respuestas_opcion FOREIGN KEY (opcion_id) REFERENCES examen_opciones(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ------------------------------------------------------------
+-- password_resets: token de un solo uso para restablecer la
+-- contrasena por correo. `usado` evita reutilizar un enlace ya
+-- aplicado; el token vencido o usado se rechaza en la capa de
+-- aplicacion (no hay limpieza automatica por BD, la tabla es
+-- pequena y los tokens vencidos no representan un riesgo por si
+-- solos).
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS password_resets (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT UNSIGNED NOT NULL,
+    token_hash CHAR(64) NOT NULL,
+    expira_en TIMESTAMP NOT NULL,
+    usado TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_password_resets_token (token_hash),
+    CONSTRAINT fk_password_resets_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+    KEY idx_password_resets_usuario (usuario_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ============================================================
