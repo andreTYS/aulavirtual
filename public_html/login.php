@@ -33,7 +33,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 <div class="av-login">
     <div class="av-login__panel">
-        <div class="av-login__panel-logo"><img src="/assets/img/logo.svg" alt="IESTPBF"></div>
+        <div class="av-login__panel-logo"><img src="/assets/img/logo.png" alt="IESTPBF"></div>
         <h2>Aula Virtual <span>IESTP Benjamín Franklin</span></h2>
         <p>Plataforma de gestión académica para matrícula, contenidos, tareas y calificaciones del instituto.</p>
         <div class="av-login__badges">

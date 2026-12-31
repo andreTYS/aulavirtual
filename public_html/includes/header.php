@@ -21,7 +21,7 @@ function navActive(string $path): string
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
-    <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/img/logo.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="/assets/css/aula.css" rel="stylesheet">
 </head>
@@ -30,7 +30,7 @@ function navActive(string $path): string
 <div class="av-shell">
     <aside class="av-sidebar">
         <div class="av-sidebar__brand">
-            <img src="/assets/img/logo.svg" alt="IESTPBF">
+            <img src="/assets/img/logo.png" alt="IESTPBF">
             <div class="av-sidebar__brand-text">
                 <span>Aula Virtual</span>
                 <small>IESTP Benjamín Franklin</small>

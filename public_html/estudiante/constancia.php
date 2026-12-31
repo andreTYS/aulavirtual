@@ -98,7 +98,7 @@ th{background:#f0f2f5}
 <div class="print-btn"><button onclick="window.print()">Imprimir / Guardar como PDF</button></div>
 <div class="doc">
     <div class="doc__head">
-        <img src="/assets/img/logo.svg" alt="IESTPBF">
+        <img src="/assets/img/logo.png" alt="IESTPBF">
         <div>
             <h1>IESTP Benjamín Franklin</h1>
             <p>Moquegua, Perú &middot; Aula Virtual</p>
